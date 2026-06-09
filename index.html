@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermo Fisher - Kasuni Navodya Portal</title>
+    <!-- Tailwind CSS for modern responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar for clean aesthetics */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-red-600 text-white p-2 rounded-xl shadow-md shadow-red-200">
+                    <i class="fa-solid fa-file-invoice-dollar text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 tracking-tight leading-none text-base">Kasuni Navodya</h1>
+                    <span class="text-xs text-red-600 font-semibold tracking-wider uppercase">Thermo Fisher Portal</span>
+                </div>
+            </div>
+            <!-- Home & Quick Actions -->
+            <button onclick="navigateTo('home')" class="bg-slate-100 hover:bg-slate-200 active:scale-95 transition text-slate-600 p-2.5 rounded-xl flex items-center justify-center" title="Home Screen">
+                <i class="fa-solid fa-house text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container (Constrained to a mobile-app preview layout on desktop, full-width on mobile) -->
+    <main class="flex-grow max-w-md w-full mx-auto px-4 py-6 pb-24">
+        
+        <!-- Toast Notification Area -->
+        <div id="toast" class="hidden fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl z-50 items-center space-x-2 transition-all duration-300">
+            <i class="fa-solid id-toast-icon text-emerald-400"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+
+        <!-- VIEW: Home Screen -->
+        <section id="view-home" class="space-y-6">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 text-white p-6 rounded-3xl shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-red-600 rounded-full filter blur-[50px] opacity-20 -mr-10 -mt-10"></div>
+                <div class="relative z-10">
+                    <span class="bg-red-500/20 text-red-300 border border-red-500/30 text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full">Contractor Suite</span>
+                    <h2 class="text-2xl font-bold mt-3 leading-tight">Welcome, Kasuni!</h2>
+                    <p class="text-slate-300 text-xs mt-1 leading-relaxed">Access your secure payroll services and manage your weekly hours easily from one secure place.</p>
+                </div>
+            </div>
+
+            <!-- Quick Access Links (The Two Core Links Requested) -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Authorized Portals</h3>
+                
+                <!-- Beeline Portal Card -->
+                <a href="https://prod.beeline.com/thermofisher" target="_blank" class="block bg-white border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition active:scale-[0.99] group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-amber-50 text-amber-600 w-12 h-12 rounded-xl flex items-center justify-center shadow-inner group-hover:scale-110 transition">
+                                <i class="fa-regular fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Beeline Time Reporting</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Submit your regular & overtime hours</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 group-hover:bg-red-50 text-slate-400 group-hover:text-red-600 w-8 h-8 rounded-lg flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-dashed border-slate-100 flex items-center text-[11px] text-amber-700 font-medium">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-2 animate-pulse"></span>
+                        Requires Thermo Fisher login credentials
+                    </div>
+                </a>
+
+                <!-- AdoMyInfo Portal Card -->
+                <a href="https://www.adomyinfo.com/" target="_blank" class="block bg-white border border-slate-200/80 p-5 rounded-2xl shadow-sm hover:shadow-md transition active:scale-[0.99] group">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-emerald-50 text-emerald-600 w-12 h-12 rounded-xl flex items-center justify-center shadow-inner group-hover:scale-110 transition">
+                                <i class="fa-solid fa-receipt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">AdoMyInfo Paystubs</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">View paystubs, tax documents, & benefits</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-50 group-hover:bg-red-50 text-slate-400 group-hover:text-red-600 w-8 h-8 rounded-lg flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-dashed border-slate-100 flex items-center text-[11px] text-emerald-700 font-medium">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2 animate-pulse"></span>
+                        Access current and past salary receipts
+                    </div>
+                </a>
+            </div>
+
+            <!-- Companion Tools Row -->
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="navigateTo('calculator')" class="bg-white border border-slate-200 text-left p-4 rounded-2xl hover:shadow-sm transition">
+                    <div class="text-red-600 mb-2"><i class="fa-solid fa-calculator text-lg"></i></div>
+                    <h5 class="font-semibold text-slate-800 text-sm">Hour Tracker</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Draft regular / OT hours</p>
+                </button>
+                <button onclick="navigateTo('estimator')" class="bg-white border border-slate-200 text-left p-4 rounded-2xl hover:shadow-sm transition">
+                    <div class="text-blue-600 mb-2"><i class="fa-solid fa-coins text-lg"></i></div>
+                    <h5 class="font-semibold text-slate-800 text-sm">Pay Estimator</h5>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Estimate net take-home</p>
+                </button>
+            </div>
+
+            <!-- Notes and Reminders Component -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-bold text-slate-800 text-sm flex items-center">
+                        <i class="fa-regular fa-calendar-check text-red-600 mr-2"></i> Quick Notes & Deadlines
+                    </h3>
+                    <button onclick="saveNote()" class="text-xs text-red-600 hover:text-red-700 font-semibold">Save</button>
+                </div>
+                <textarea id="dashboard-notes" class="w-full h-24 p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-red-500 placeholder-slate-400 resize-none" placeholder="Ex: Timecards due every Friday by 5 PM. Next expected paystub: June 15th..."></textarea>
+            </div>
+        </section>
+
+        <!-- VIEW: Hour Calculator -->
+        <section id="view-calculator" class="hidden space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-slate-900 flex items-center">
+                    <i class="fa-solid fa-calculator text-red-600 mr-2"></i> Beeline Hours Draft Tool
+                </h2>
+                <button onclick="clearCalculator()" class="text-xs text-slate-500 hover:text-red-600 font-medium">Clear All</button>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed">Log your hourly breakdown below to verify your totals. Copy the values to easily type them directly into the Beeline portal.</p>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-4">
+                <!-- Days input grid -->
+                <div class="space-y-3">
+                    <div class="grid grid-cols-3 gap-2 font-bold text-[10px] text-slate-400 uppercase tracking-wider text-center">
+                        <div class="text-left">Day</div>
+                        <div>Regular</div>
+                        <div>Overtime</div>
+                    </div>
+                    
+                    <!-- Mon -->
+                    <div class="grid grid-cols-3 gap-2 items-center text-xs">
+                        <span class="font-semibold text-slate-700">Monday</span>
+                        <input type="number" id="reg-mon" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                        <input type="number" id="ot-mon" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                    </div>
+                    <!-- Tue -->
+                    <div class="grid grid-cols-3 gap-2 items-center text-xs">
+                        <span class="font-semibold text-slate-700">Tuesday</span>
+                        <input type="number" id="reg-tue" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                        <input type="number" id="ot-tue" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                    </div>
+                    <!-- Wed -->
+                    <div class="grid grid-cols-3 gap-2 items-center text-xs">
+                        <span class="font-semibold text-slate-700">Wednesday</span>
+                        <input type="number" id="reg-wed" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                        <input type="number" id="ot-wed" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                    </div>
+                    <!-- Thu -->
+                    <div class="grid grid-cols-3 gap-2 items-center text-xs">
+                        <span class="font-semibold text-slate-700">Thursday</span>
+                        <input type="number" id="reg-thu" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                        <input type="number" id="ot-thu" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                    </div>
+                    <!-- Fri -->
+                    <div class="grid grid-cols-3 gap-2 items-center text-xs">
+                        <span class="font-semibold text-slate-700">Friday</span>
+                        <input type="number" id="reg-fri" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                        <input type="number" id="ot-fri" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                    </div>
+                    <!-- Sat -->
+                    <div class="grid grid-cols-3 gap-2 items-center text-xs">
+                        <span class="font-semibold text-slate-700 text-slate-400">Saturday</span>
+                        <input type="number" id="reg-sat" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                        <input type="number" id="ot-sat" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                    </div>
+                    <!-- Sun -->
+                    <div class="grid grid-cols-3 gap-2 items-center text-xs">
+                        <span class="font-semibold text-slate-700 text-slate-400">Sunday</span>
+                        <input type="number" id="reg-sun" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                        <input type="number" id="ot-sun" class="calc-input bg-slate-50 border border-slate-200 rounded-lg p-2 text-center focus:ring-1 focus:ring-red-500 focus:outline-none" placeholder="0" min="0" max="24" oninput="calculateHours()">
+                    </div>
+                </div>
+
+                <!-- Totals Section -->
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl space-y-3">
+                    <div class="flex justify-between items-center text-xs text-slate-600">
+                        <span>Total Regular Hours:</span>
+                        <span id="total-reg" class="font-bold text-slate-800 text-sm">0.00 hrs</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-slate-600">
+                        <span>Total Overtime Hours:</span>
+                        <span id="total-ot" class="font-bold text-slate-800 text-sm">0.00 hrs</span>
+                    </div>
+                    <div class="border-t border-slate-200 pt-2 flex justify-between items-center text-sm font-bold text-slate-950">
+                        <span>Grand Total Hours:</span>
+                        <span id="grand-total" class="text-red-600 text-base">0.00 hrs</span>
+                    </div>
+                </div>
+
+                <!-- Export/Action Row -->
+                <button onclick="copyToClipboard()" class="w-full bg-slate-900 hover:bg-slate-800 active:scale-95 text-white py-3 px-4 rounded-xl text-xs font-semibold flex items-center justify-center space-x-2 shadow-md transition">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>Copy Hours Summary to Clipboard</span>
+                </button>
+            </div>
+
+            <!-- Launcher Direct Prompt -->
+            <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-start space-x-3">
+                <i class="fa-solid fa-circle-exclamation text-amber-500 mt-0.5 text-sm"></i>
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-amber-900">Done drafting your hours?</h4>
+                    <p class="text-[11px] text-amber-700 leading-relaxed">Launch Beeline directly below to complete submission into Thermo Fisher's actual payroll system.</p>
+                    <a href="https://prod.beeline.com/thermofisher" target="_blank" class="inline-flex items-center text-xs text-amber-900 font-bold underline hover:text-red-600 mt-1">
+                        Go to Beeline <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: Earnings Estimator -->
+        <section id="view-estimator" class="hidden space-y-5">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center">
+                <i class="fa-solid fa-coins text-red-600 mr-2"></i> Payroll Estimator Tool
+            </h2>
+            <p class="text-xs text-slate-500 leading-relaxed">Calculate an estimate of your pre-tax and estimated net paystubs prior to checking your receipts in AdoMyInfo.</p>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+                <!-- Hourly Rates Input -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Regular Rate ($/hr)</label>
+                        <input type="number" id="pay-rate-reg" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-red-500 focus:outline-none" value="45.00" oninput="calculateEstimates()">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Overtime Rate ($/hr)</label>
+                        <input type="number" id="pay-rate-ot" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-red-500 focus:outline-none" value="67.50" oninput="calculateEstimates()">
+                    </div>
+                </div>
+
+                <!-- Logged hours (pulled from Calculator or entered manually) -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Regular Hours</label>
+                        <input type="number" id="pay-hours-reg" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-red-500 focus:outline-none" value="40" oninput="calculateEstimates()">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Overtime Hours</label>
+                        <input type="number" id="pay-hours-ot" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-red-500 focus:outline-none" value="5" oninput="calculateEstimates()">
+                    </div>
+                </div>
+
+                <!-- Tax Estimator Slider -->
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        <span>Estimated Tax/Deductions</span>
+                        <span id="tax-percent-label" class="text-red-600">22%</span>
+                    </div>
+                    <input type="range" id="tax-rate-slider" min="10" max="40" value="22" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-red-600" oninput="calculateEstimates()">
+                    <span class="text-[10px] text-slate-400 block leading-none mt-1">Estimates local, federal taxes and benefit contributions.</span>
+                </div>
+
+                <!-- Estimate Breakdown -->
+                <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl space-y-3 pt-4">
+                    <div class="flex justify-between items-center text-xs text-slate-600">
+                        <span>Gross Regular Pay:</span>
+                        <span id="est-gross-reg" class="font-semibold text-slate-800">$1,800.00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-slate-600">
+                        <span>Gross Overtime Pay:</span>
+                        <span id="est-gross-ot" class="font-semibold text-slate-800">$337.50</span>
+                    </div>
+                    <div class="border-t border-slate-200 pt-2 flex justify-between items-center text-xs font-semibold text-slate-800">
+                        <span>Total Gross Pay:</span>
+                        <span id="est-total-gross" class="text-slate-900 font-bold">$2,137.50</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs text-red-600">
+                        <span>Est. Tax Deduction:</span>
+                        <span id="est-tax-deduction">-$470.25</span>
+                    </div>
+                    <div class="border-t border-slate-200 pt-3 flex justify-between items-center text-sm font-bold text-slate-950">
+                        <span class="flex items-center">
+                            Est. Net Take-Home Pay <i class="fa-solid fa-circle-info text-[10px] ml-1.5 text-slate-400" title="Informal check estimate. Always check AdoMyInfo for exact calculations."></i>
+                        </span>
+                        <span id="est-net-pay" class="text-emerald-600 text-lg">$1,667.25</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paystub Tracker (Local Log) -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-800 text-sm">Save Pay Stub Note</h3>
+                <div class="space-y-3">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="date" id="log-date" class="bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-red-500 focus:outline-none">
+                        <input type="number" id="log-net-amount" placeholder="Net Pay ($)" class="bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-red-500 focus:outline-none">
+                    </div>
+                    <button onclick="addPaystubRecord()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition">
+                        <i class="fa-solid fa-plus text-[10px]"></i>
+                        <span>Save Record Locally</span>
+                    </button>
+                </div>
+
+                <!-- Records List -->
+            <div class="pt-2">
+                <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Saved History</h4>
+                <div id="stub-records-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                    <!-- Dynamic items -->
+                    <p class="text-[11px] text-slate-400 italic py-2 text-center">No saved pay stub history yet.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation Menu (Optimised for Mobile Thumb Access) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-xl z-50">
+        <div class="max-w-md mx-auto px-6 py-2 flex justify-between items-center text-slate-400">
+            <!-- Home tab -->
+            <button onclick="navigateTo('home')" id="nav-home" class="flex flex-col items-center justify-center flex-1 py-1.5 text-red-600 transition">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[9px] font-bold mt-1 tracking-wider uppercase">Home</span>
+            </button>
+            
+            <!-- Hours Tracker tab -->
+            <button onclick="navigateTo('calculator')" id="nav-calculator" class="flex flex-col items-center justify-center flex-1 py-1.5 hover:text-red-600 transition">
+                <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                <span class="text-[9px] font-medium mt-1 tracking-wider uppercase">Hour Draft</span>
+            </button>
+
+            <!-- Earnings Estimate tab -->
+            <button onclick="navigateTo('estimator')" id="nav-estimator" class="flex flex-col items-center justify-center flex-1 py-1.5 hover:text-red-600 transition">
+                <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+                <span class="text-[9px] font-medium mt-1 tracking-wider uppercase">Estimator</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Scripts & Core Client-Side Logic -->
+    <script>
+        // Store view references
+        const views = {
+            home: document.getElementById('view-home'),
+            calculator: document.getElementById('view-calculator'),
+            estimator: document.getElementById('view-estimator')
+        };
+
+        const navButtons = {
+            home: document.getElementById('nav-home'),
+            calculator: document.getElementById('nav-calculator'),
+            estimator: document.getElementById('nav-estimator')
+        };
+
+        // Navigation Manager
+        function navigateTo(viewName) {
+            // Hide all views, deselect all buttons
+            Object.keys(views).forEach(key => {
+                views[key].classList.add('hidden');
+                
+                // Clear state styling from navigation buttons
+                navButtons[key].classList.remove('text-red-600', 'font-bold');
+                navButtons[key].classList.add('text-slate-400', 'font-medium');
+            });
+
+            // Show current view
+            views[viewName].classList.remove('hidden');
+
+            // Set active state on corresponding navigation button
+            navButtons[viewName].classList.remove('text-slate-400', 'font-medium');
+            navButtons[viewName].classList.add('text-red-600', 'font-bold');
+
+            // Smooth scroll top-of-screen on view switch
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Custom Toast Dialog Box (Avoids alerts)
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = toast.querySelector('.id-toast-icon');
+
+            toastMsg.textContent = message;
+
+            if (isSuccess) {
+                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-sm id-toast-icon';
+            } else {
+                toastIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-sm id-toast-icon';
+            }
+
+            // Bring toast in
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            // Dismiss after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('flex');
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- CALC LOGIC ---
+        function calculateHours() {
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+            let totalReg = 0;
+            let totalOt = 0;
+
+            days.forEach(day => {
+                const regVal = parseFloat(document.getElementById(`reg-${day}`).value) || 0;
+                const otVal = parseFloat(document.getElementById(`ot-${day}`).value) || 0;
+                totalReg += regVal;
+                totalOt += otVal;
+            });
+
+            // Update DOM output
+            document.getElementById('total-reg').textContent = `${totalReg.toFixed(2)} hrs`;
+            document.getElementById('total-ot').textContent = `${totalOt.toFixed(2)} hrs`;
+            document.getElementById('grand-total').textContent = `${(totalReg + totalOt).toFixed(2)} hrs`;
+
+            // Keep calculator and pay estimator state aligned dynamically
+            document.getElementById('pay-hours-reg').value = totalReg > 0 ? totalReg : 40;
+            document.getElementById('pay-hours-ot').value = totalOt > 0 ? totalOt : 0;
+            
+            calculateEstimates();
+            saveCalculatorInputs();
+        }
+
+        function clearCalculator() {
+            const inputs = document.querySelectorAll('.calc-input');
+            inputs.forEach(input => input.value = '');
+            calculateHours();
+            showToast('Draft values cleared.');
+        }
+
+        // Save inputs persistently so user does not lose input during tabs/reload
+        function saveCalculatorInputs() {
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+            const savedState = {};
+
+            days.forEach(day => {
+                savedState[`reg-${day}`] = document.getElementById(`reg-${day}`).value;
+                savedState[`ot-${day}`] = document.getElementById(`ot-${day}`).value;
+            });
+
+            localStorage.setItem('hours_calc_state', JSON.stringify(savedState));
+        }
+
+        function loadCalculatorInputs() {
+            const savedState = JSON.parse(localStorage.getItem('hours_calc_state'));
+            if (savedState) {
+                const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+                days.forEach(day => {
+                    if (savedState[`reg-${day}`] !== undefined) {
+                        document.getElementById(`reg-${day}`).value = savedState[`reg-${day}`];
+                    }
+                    if (savedState[`ot-${day}`] !== undefined) {
+                        document.getElementById(`ot-${day}`).value = savedState[`ot-${day}`];
+                    }
+                });
+                calculateHours();
+            }
+        }
+
+        // Clipboard Actions (Supports fallback command style for sandboxed environments)
+        function copyToClipboard() {
+            const totalReg = document.getElementById('total-reg').textContent;
+            const totalOt = document.getElementById('total-ot').textContent;
+            const grandTotal = document.getElementById('grand-total').textContent;
+
+            const textToCopy = `Thermo Fisher Weekly Hours Draft:\n- Regular Hours: ${totalReg}\n- Overtime Hours: ${totalOt}\n- Grand Total: ${grandTotal}\nCalculated via Kasuni's Portal.`;
+
+            // Robust iframe-friendly copy strategy
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed'; // Avoid scrolling to bottom
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('Hours summary copied to clipboard!');
+                } else {
+                    showToast('Failed to copy. Please manually copy fields.', false);
+                }
+            } catch (err) {
+                showToast('Unable to access clipboard.', false);
+            }
+
+            document.body.removeChild(textarea);
+        }
+
+        // --- ESTIMATOR LOGIC ---
+        function calculateEstimates() {
+            const regRate = parseFloat(document.getElementById('pay-rate-reg').value) || 0;
+            const otRate = parseFloat(document.getElementById('pay-rate-ot').value) || 0;
+            const regHours = parseFloat(document.getElementById('pay-hours-reg').value) || 0;
+            const otHours = parseFloat(document.getElementById('pay-hours-ot').value) || 0;
+            const taxSlider = parseFloat(document.getElementById('tax-rate-slider').value) || 0;
+
+            // Compute labels
+            document.getElementById('tax-percent-label').textContent = `${taxSlider}%`;
+
+            const grossReg = regRate * regHours;
+            const grossOt = otRate * otHours;
+            const totalGross = grossReg + grossOt;
+            const taxReduction = totalGross * (taxSlider / 100);
+            const netPay = totalGross - taxReduction;
+
+            // Render calculations
+            document.getElementById('est-gross-reg').textContent = `$${grossReg.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('est-gross-ot').textContent = `$${grossOt.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('est-total-gross').textContent = `$${totalGross.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('est-tax-deduction').textContent = `-$${taxReduction.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('est-net-pay').textContent = `$${netPay.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        // --- PAYSTUB TRACKER RECORD STORAGE ---
+        function loadPaystubRecords() {
+            const container = document.getElementById('stub-records-list');
+            const records = JSON.parse(localStorage.getItem('paystub_records')) || [];
+
+            if (records.length === 0) {
+                container.innerHTML = '<p class="text-[11px] text-slate-400 italic py-2 text-center">No saved pay stub history yet.</p>';
+                return;
+            }
+
+            // Sort most recent date first
+            records.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            container.innerHTML = records.map((rec, index) => `
+                <div class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-150 rounded-xl text-xs">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-receipt text-emerald-600"></i>
+                        <div>
+                            <p class="font-bold text-slate-800">${new Date(rec.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</p>
+                            <p class="text-[10px] text-slate-400">Recorded Amount</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="font-semibold text-emerald-600">$${parseFloat(rec.amount).toFixed(2)}</span>
+                        <button onclick="deletePaystubRecord(${index})" class="text-slate-300 hover:text-red-500 active:scale-95 transition">
+                            <i class="fa-regular fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addPaystubRecord() {
+            const dateInput = document.getElementById('log-date');
+            const amountInput = document.getElementById('log-net-amount');
+
+            if (!dateInput.value || !amountInput.value) {
+                showToast('Please enter both date and amount.', false);
+                return;
+            }
+
+            const records = JSON.parse(localStorage.getItem('paystub_records')) || [];
+            records.push({
+                date: dateInput.value,
+                amount: amountInput.value
+            });
+
+            localStorage.setItem('paystub_records', JSON.stringify(records));
+            loadPaystubRecords();
+
+            // Clear fields
+            dateInput.value = '';
+            amountInput.value = '';
+            showToast('Paystub logged successfully!');
+        }
+
+        function deletePaystubRecord(index) {
+            let records = JSON.parse(localStorage.getItem('paystub_records')) || [];
+            // Remove matching index
+            records.splice(index, 1);
+            localStorage.setItem('paystub_records', JSON.stringify(records));
+            loadPaystubRecords();
+            showToast('Record deleted.');
+        }
+
+        // --- GENERAL NOTES STATE SAVER ---
+        function saveNote() {
+            const noteText = document.getElementById('dashboard-notes').value;
+            localStorage.setItem('kasuni_notes', noteText);
+            showToast('Notes saved securely on this device!');
+        }
+
+        function loadNote() {
+            const savedNote = localStorage.getItem('kasuni_notes');
+            if (savedNote) {
+                document.getElementById('dashboard-notes').value = savedNote;
+            }
+        }
+
+        // On window startup, boot systems
+        window.onload = function() {
+            loadCalculatorInputs();
+            loadNote();
+            loadPaystubRecords();
+            calculateEstimates();
+        };
+    </script>
+</body>
+</html>
