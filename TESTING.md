@@ -4,6 +4,8 @@ Implemented against repository commit `fc130ea4262398747d1bd3f529b2254b3cd0bb1d`
 
 Completed locally on December 7, 2026:
 
+- Reminder setup regression checks passed for unanswered permission prompts, synchronous browser errors, denied notification permission, stalled push subscriptions and empty timezone input. Each now displays feedback beside the button and restores the retry controls. Success, save, test and disable flows still passed.
+
 - Eight automated backend tests passed: timezone/DST scheduling, midnight grace window, input and push-destination validation, enrollment and device authorization, test rate limit and disable, weekly duplicate prevention, retries and expired subscriptions, and actual Web Push encryption/authorization generation.
 - Cloudflare Wrangler production bundle dry-run passed.
 - Cloudflare's local workerd runtime passed configuration, real D1 enrollment/read/delete and encrypted test sending with a mock push provider. This found and resolved a redirect-mode compatibility issue.

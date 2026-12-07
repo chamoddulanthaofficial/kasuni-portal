@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Kasuni Portal">
     <script src="./push-config.js" defer></script>
-    <script src="./reminders.js" defer></script>
+    <script src="./reminders.js?v=20261207-2" defer></script>
     <!-- Tailwind CSS for modern responsive styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for beautiful icons -->
@@ -150,7 +150,7 @@
                 <p class="text-xs text-slate-500">A reminder on this phone to submit your hours. Each phone has its own settings.</p>
                 <p id="reminder-status" role="status" aria-live="polite" class="text-xs text-slate-700">Checking notification support…</p>
                 <p id="reminder-install" hidden class="text-xs text-amber-800">On iPhone: open this site in Safari, tap Share → Add to Home Screen, then open that icon to enable reminders. Requires iOS 16.4 or later.</p>
-                <form id="reminder-form" class="space-y-3">
+                <form id="reminder-form" class="space-y-3" novalidate>
                     <fieldset id="reminder-fields" disabled class="space-y-3">
                         <div class="grid grid-cols-2 gap-3">
                             <label class="block text-xs text-slate-600">Day
@@ -171,6 +171,7 @@
                             <span id="reminder-code-help" class="block mt-1 text-slate-500">Enter once to connect this phone. This is not your payroll password.</span>
                         </label>
                         <button id="reminder-save" type="submit" class="w-full bg-red-600 text-white rounded-xl p-3 text-xs font-semibold disabled:opacity-50">Enable reminders</button>
+                        <p id="reminder-action-status" role="status" aria-live="polite" class="text-xs text-slate-700"></p>
                         <div class="grid grid-cols-2 gap-3">
                             <button id="reminder-test" type="button" disabled class="bg-slate-100 rounded-xl p-3 text-xs font-semibold disabled:opacity-50">Send test</button>
                             <button id="reminder-disable" type="button" disabled class="bg-slate-100 rounded-xl p-3 text-xs font-semibold disabled:opacity-50">Disable reminders</button>

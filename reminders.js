@@ -1,7 +1,18 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const status = message => { $('reminder-status').textContent = message; };
+  const status = message => {
+    $('reminder-status').textContent = message;
+    if ($('reminder-action-status')) $('reminder-action-status').textContent = message;
+  };
+  function waitFor(promise, message, milliseconds = 30000) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), milliseconds); })
+    ]).finally(() => clearTimeout(timer));
+  }
+  const permissionHelp = 'Notifications are blocked or were not allowed. In Chrome, open this site’s permissions and allow Notifications. Also check Android Settings → Apps → Chrome → Notifications. Then return and try again.';
   const tokenKey = 'kasuni_push_device_token';
   let registration, publicKey, token, active = false;
   const apiBase = (window.PORTAL_PUSH_CONFIG?.apiBase || '').replace(/\/$/, '');
@@ -40,6 +51,7 @@
   }
   function validateForm() {
     const value = schedule();
+    if (!value.timezone) throw new Error('Choose a timezone, such as America/Toronto.');
     new Intl.DateTimeFormat('en', { timeZone: value.timezone }).format();
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value.time)) throw new Error('Choose a valid reminder time.');
     if (!active && !$('reminder-code').value.trim()) throw new Error('Enter the private setup code to connect this phone.');
@@ -49,26 +61,36 @@
     event.preventDefault();
     let value;
     try { value = validateForm(); } catch (error) { status(error instanceof RangeError ? 'Choose a valid timezone from the list.' : error.message); return; }
-    // Invoke permission directly in the tap handler before any awaited work (iOS).
-    const permission = Notification.requestPermission();
     $('reminder-fields').disabled = true;
+    $('reminder-form').setAttribute('aria-busy', 'true');
+    $('reminder-save').textContent = 'Connecting…';
     try {
-      if (await permission !== 'granted') throw new Error('Notifications are not allowed. Enable them in this app’s notification settings, then try again.');
-      let subscription = await registration.pushManager.getSubscription();
+      status(isIOS ? 'Waiting for notification permission. Tap Allow in the notification prompt.' : 'Waiting for notification permission. Look for Chrome’s notification prompt near the address bar and tap Allow.');
+      // Call synchronously during the tap, inside try so browser exceptions are shown.
+      // Already-authorized devices do not need to request permission again.
+      const permission = Notification.permission === 'granted' ? Promise.resolve('granted') : Notification.requestPermission();
+      if (await waitFor(permission, isIOS ? 'The notification permission request timed out. Check notification permissions for this Home Screen app in iPhone Settings, then try again.' : 'Chrome has not answered the permission request. Look near the address bar for “Get notifications?”, or allow Notifications in this site’s permissions, then try again.', 60000) !== 'granted') throw new Error(isIOS ? 'Notifications are not allowed. Enable notifications for this Home Screen app in iPhone Settings, then try again.' : permissionHelp);
+      status('Permission allowed. Connecting this phone to the notification service…');
+      let subscription = await waitFor(registration.pushManager.getSubscription(), 'Chrome could not read the notification registration. Close and reopen Chrome, then try again.');
       if (subscription && subscription.options.applicationServerKey &&
           String(new Uint8Array(subscription.options.applicationServerKey)) !== String(keyBytes(publicKey))) {
-        await subscription.unsubscribe();
+        await waitFor(subscription.unsubscribe(), 'Chrome could not refresh the old notification registration. Try again.');
         subscription = null;
       }
-      if (!subscription) subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) });
+      if (!subscription) subscription = await waitFor(registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) }), 'Notification registration timed out. Check your connection, try switching between Wi-Fi and mobile data, then tap Enable reminders again.');
+      status('Phone connected. Saving your weekly reminder…');
       await api('/device', 'POST', { subscription: subscription.toJSON(), schedule: value }, $('reminder-code').value.trim());
       $('reminder-code').value = '';
       setActive(true);
       status(summary(value));
     } catch (error) {
       if (error.status === 403 || error.status === 404 || error.status === 410) setActive(false);
-      status(error.message);
-    } finally { $('reminder-fields').disabled = false; }
+      status(error.name === 'NotAllowedError' && !isIOS ? permissionHelp : error.message);
+    } finally {
+      $('reminder-fields').disabled = false;
+      $('reminder-form').setAttribute('aria-busy', 'false');
+      $('reminder-save').textContent = active ? 'Save reminder' : 'Enable reminders';
+    }
   });
   $('reminder-test').addEventListener('click', async () => {
     $('reminder-fields').disabled = true;
@@ -108,8 +130,8 @@
       token = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2, '0')).join('');
       localStorage.setItem(tokenKey, token);
     }
-    await navigator.serviceWorker.register('./sw.js', { scope: './' });
-    registration = await navigator.serviceWorker.ready;
+    await waitFor(navigator.serviceWorker.register('./sw.js', { scope: './' }), 'Notification setup took too long. Reload this page and try again.');
+    registration = await waitFor(navigator.serviceWorker.ready, 'The notification service is not ready. Reload this page and try again.');
     publicKey = (await api('/config')).publicKey;
     try {
       const saved = await api('/device');
