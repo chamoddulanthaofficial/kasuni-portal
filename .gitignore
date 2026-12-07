@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+backend/secrets.json
+backend/setup-private.txt
+dist/

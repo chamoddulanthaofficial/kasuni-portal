@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thermo Fisher - Kasuni Navodya Portal</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <meta name="theme-color" content="#dc2626">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Kasuni Portal">
+    <script src="./push-config.js" defer></script>
+    <script src="./reminders.js" defer></script>
     <!-- Tailwind CSS for modern responsive styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for beautiful icons -->
@@ -11,6 +18,7 @@
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        [hidden] { display: none !important; }
         body {
             font-family: 'Inter', sans-serif;
             -webkit-tap-highlight-color: transparent;
@@ -136,6 +144,41 @@
                     <p class="text-[11px] text-slate-500 mt-0.5">Estimate net take-home</p>
                 </button>
             </div>
+
+            <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-3" aria-labelledby="reminder-heading">
+                <h3 id="reminder-heading" class="font-bold text-slate-800 text-sm"><i class="fa-regular fa-bell text-red-600 mr-2" aria-hidden="true"></i>Weekly hours reminder</h3>
+                <p class="text-xs text-slate-500">A reminder on this phone to submit your hours. Each phone has its own settings.</p>
+                <p id="reminder-status" role="status" aria-live="polite" class="text-xs text-slate-700">Checking notification support…</p>
+                <p id="reminder-install" hidden class="text-xs text-amber-800">On iPhone: open this site in Safari, tap Share → Add to Home Screen, then open that icon to enable reminders. Requires iOS 16.4 or later.</p>
+                <form id="reminder-form" class="space-y-3">
+                    <fieldset id="reminder-fields" disabled class="space-y-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="block text-xs text-slate-600">Day
+                                <select id="reminder-day" class="mt-1 w-full border border-slate-200 rounded-lg p-2 bg-slate-50">
+                                    <option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5" selected>Friday</option><option value="6">Saturday</option><option value="0">Sunday</option>
+                                </select>
+                            </label>
+                            <label class="block text-xs text-slate-600">Time
+                                <input id="reminder-time" type="time" value="17:00" required class="mt-1 w-full border border-slate-200 rounded-lg p-2 bg-slate-50">
+                            </label>
+                        </div>
+                        <label class="block text-xs text-slate-600">Timezone
+                            <input id="reminder-zone" type="text" list="reminder-zones" required maxlength="100" autocomplete="off" class="mt-1 w-full border border-slate-200 rounded-lg p-2 bg-slate-50">
+                            <datalist id="reminder-zones"></datalist>
+                        </label>
+                        <label id="reminder-code-label" class="block text-xs text-slate-600">Private setup code
+                            <input id="reminder-code" type="password" autocomplete="off" maxlength="128" class="mt-1 w-full border border-slate-200 rounded-lg p-2 bg-slate-50" aria-describedby="reminder-code-help">
+                            <span id="reminder-code-help" class="block mt-1 text-slate-500">Enter once to connect this phone. This is not your payroll password.</span>
+                        </label>
+                        <button id="reminder-save" type="submit" class="w-full bg-red-600 text-white rounded-xl p-3 text-xs font-semibold disabled:opacity-50">Enable reminders</button>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="reminder-test" type="button" disabled class="bg-slate-100 rounded-xl p-3 text-xs font-semibold disabled:opacity-50">Send test</button>
+                            <button id="reminder-disable" type="button" disabled class="bg-slate-100 rounded-xl p-3 text-xs font-semibold disabled:opacity-50">Disable reminders</button>
+                        </div>
+                    </fieldset>
+                </form>
+                <p class="text-[11px] text-slate-500">Reminders do not submit your timesheet or check Beeline. Delivery may be delayed by connectivity or phone settings. Your hours and pay records stay on this device.</p>
+            </section>
 
             <!-- Notes and Reminders Component -->
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">

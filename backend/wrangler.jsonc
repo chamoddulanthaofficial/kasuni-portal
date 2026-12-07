@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kasuni-reminders",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "APP_ORIGIN": "https://chamoddulanthaofficial.github.io",
+    "VAPID_SUBJECT": "https://chamoddulanthaofficial.github.io/kasuni-portal/"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "kasuni-reminders",
+    "database_id": "1c331923-e99e-4afb-a5ba-2420a624e307",
+    "migrations_dir": "migrations"
+  }]
+}
