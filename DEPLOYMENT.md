@@ -1,5 +1,7 @@
 # Deploy weekly reminders
 
+The current installation was deployed on December 7, 2026. The website is connected to `https://kasuni-reminders.kasuni-reminders.workers.dev`, and the database is already initialized. For your phones, skip to section 6. Sections 1–5 describe a fresh installation; do not create another database or regenerate the existing sender keys.
+
 You need a free Cloudflare account, access to the GitHub repository, and Node.js 22 or newer with npm on your computer. Keep Cloudflare on the Workers Free plan. No domain purchase or Apple Developer membership is needed.
 
 These instructions assume the website is `https://chamoddulanthaofficial.github.io/kasuni-portal/`. If you use a custom domain, update `APP_ORIGIN` and `VAPID_SUBJECT` in `backend/wrangler.jsonc`. `APP_ORIGIN` has no path or trailing slash.

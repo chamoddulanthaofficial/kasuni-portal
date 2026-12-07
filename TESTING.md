@@ -13,6 +13,13 @@ Completed locally on December 7, 2026:
 
 The reusable backend tests are in `backend/test/`. Run `npm ci`, then `npm test` and `npm run check` from `backend/`.
 
-Not yet verified: deployment to your Cloudflare account, live GitHub Pages publishing, real Android/iPhone push subscriptions, notification delivery with the phone locked, or actual CPU consumption on Cloudflare Free. Complete the device checklist in DEPLOYMENT.md before relying on reminders.
+Deployment verification completed on December 7, 2026:
 
-No GitHub push or Cloudflare deployment was performed. No actual payroll records were used in testing.
+- Cloudflare Worker, five-minute cron schedule, D1 migration and encrypted sender secrets deployed successfully.
+- GitHub Pages serves the connected configuration, manifest, service worker, reminder script and icons.
+- Live API enrollment, settings retrieval, deletion, authorization and CORS checks passed. The temporary test device was removed.
+- Private sender/setup files return HTTP 404 on the public website.
+
+Not yet verified: real Android/iPhone push subscriptions, notification delivery with the phone locked, or CPU consumption for real push delivery on Cloudflare Free. Complete the device checklist in DEPLOYMENT.md before relying on reminders.
+
+No actual payroll records were used in testing. The notification backend stores only device subscriptions, reminder settings and delivery metadata.

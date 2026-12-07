@@ -4,7 +4,7 @@ Static GitHub Pages portal with optional weekly Web Push reminders for installed
 
 The website remains static. A Cloudflare Worker and D1 database store device subscriptions and reminder preferences. Hours, notes and pay records remain in the existing browser storage. No payroll credentials are sent to the Worker.
 
-Start with [DEPLOYMENT.md](DEPLOYMENT.md). No service has been deployed by downloading this project. Until `push-config.js` is configured, the existing portal works and reminder controls explain that setup is pending.
+The current installation is deployed at https://chamoddulanthaofficial.github.io/kasuni-portal/ and connected to its Cloudflare reminder backend. Follow the phone setup section in [DEPLOYMENT.md](DEPLOYMENT.md). The private setup code is kept outside this repository.
 
 ## Files
 
